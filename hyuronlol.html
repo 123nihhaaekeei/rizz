@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>hyuron.lol - The Best Script for Da Hood & More</title>
+<style>
+  * {
+    margin: 0; padding: 0; box-sizing: border-box;
+  }
+  html, body {
+    height: 100%;
+    background: radial-gradient(ellipse at center, #111 0%, #000 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #eee;
+    overflow-x: hidden;
+    position: relative;
+  }
+  #dots {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .dot {
+    position: absolute;
+    width: 8px; height: 8px;
+    background: #ff0000;
+    border-radius: 50%;
+    opacity: 0.85;
+    animation: pulse 3s infinite ease-in-out;
+    box-shadow: 0 0 8px #ff0000;
+  }
+  @keyframes pulse {
+    0%, 100% {opacity: 0.85;}
+    50% {opacity: 0.3;}
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 1rem;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+  header h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    color: #ff0000;
+    text-shadow: 0 0 15px #ff0000;
+    margin-bottom: 0.5rem;
+  }
+  header p {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #aaa;
+    margin-bottom: 3rem;
+  }
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+  .feature-card {
+    background: rgba(0,0,0,0.25);
+    border: 2px solid #ff0000;
+    border-radius: 12px;
+    padding: 2rem 1rem;
+    color: #ff5555;
+    font-weight: 800;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    cursor: default;
+  }
+  .feature-card:hover {
+    box-shadow: 0 0 20px #ff4444;
+    transform: translateY(-6px);
+  }
+  .cta {
+    display: inline-block;
+    background: rgba(0,0,0,0.25);
+    border: 2px solid #ff0000;
+    border-radius: 40px;
+    padding: 1rem 3rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #ff0000;
+    text-decoration: none;
+    box-shadow: 0 0 20px #ff0000;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  .cta:hover {
+    background-color: #ff0000;
+    color: #fff;
+  }
+  footer {
+    text-align: center;
+    color: #555;
+    font-size: 0.9rem;
+    padding: 1rem;
+    border-top: 1px solid #222;
+  }
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div id="dots"></div>
+
+<div class="container">
+  <header>
+    <h1>hyuron.lol</h1>
+    <p>The Best Script for Da Hood, Rivals & Hood Customs</p>
+  </header>
+
+  <section class="features">
+    <div class="feature-card fade-in">Bullet TP</div>
+    <div class="feature-card fade-in">Auto Kill Target</div>
+    <div class="feature-card fade-in">Aim Assist</div>
+    <div class="feature-card fade-in">Unkillable Desync</div>
+    <div class="feature-card fade-in">Desync</div>
+    <div class="feature-card fade-in">Custom Features</div>
+  </section>
+
+  <a href="https://discord.gg/yRAYyBvdCp" target="_blank" rel="noopener noreferrer" class="cta fade-in">Get Script</a>
+</div>
+
+<footer>
+  &copy; 2025 hyuron.lol - All Rights Reserved
+</footer>
+
+<script>
+  const dotsContainer = document.getElementById('dots');
+  const numDots = 40;
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+
+  for(let i = 0; i < numDots; i++) {
+    const dot = document.createElement('div');
+    dot.classList.add('dot');
+    dot.style.left = Math.random() * vw + 'px';
+    dot.style.top = Math.random() * vh + 'px';
+    dot.style.animationDelay = (Math.random() * 3) + 's';
+    dotsContainer.appendChild(dot);
+  }
+
+  function onScrollFade() {
+    const elements = document.querySelectorAll('.fade-in');
+    const triggerBottom = window.innerHeight * 0.85;
+
+    elements.forEach(el => {
+      const top = el.getBoundingClientRect().top;
+      if(top < triggerBottom) {
+        el.classList.add('visible');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', onScrollFade);
+  window.addEventListener('load', onScrollFade);
+</script>
+
+</body>
+</html>
